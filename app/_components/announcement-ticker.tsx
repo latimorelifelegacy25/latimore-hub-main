@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const announcement =
-  'PROUD PAHS ALL-STAR SPONSOR • FREE FAMILY PROTECTION REVIEWS • CALL 570-900-1977 • PROTECTING TODAY. SECURING TOMORROW. • #THEBEATGOESON'
+  'LATIMORE LIFE & LEGACY LLC SERVING SCHUYLKILL COUNTY COAL REGION'
 
 export default function AnnouncementTicker() {
   const pathname = usePathname()
