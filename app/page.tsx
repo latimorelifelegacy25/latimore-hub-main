@@ -272,17 +272,16 @@ export default function HomePage() {
             </div>
             <div style={{ padding: 'clamp(2rem,4vw,3.5rem)', color: '#fff', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-                <Image src="/pahs-tide-logo.png" alt="Pottsville Area Crimson Tide" width={72} height={72} style={{ objectFit: 'contain' }} />
-                <span style={{ color: goldLight, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', fontSize: '.82rem' }}>Proud All-Star Sponsor</span>
+                <span style={{ color: goldLight, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', fontSize: '.82rem' }}>Latimore Life &amp; Legacy LLC serving Schuylkill County Coal Region</span>
               </div>
               <Image src="/pahs-latimore-logo.png" alt="Latimore Life & Legacy LLC" width={520} height={210} sizes="(max-width: 960px) 90vw, 45vw" style={{ width: '100%', maxWidth: 520, height: 'auto', objectFit: 'contain', objectPosition: 'left center', marginBottom: '1.5rem' }} />
               <h2 style={{ fontSize: 'clamp(1.8rem,3.5vw,2.8rem)', lineHeight: 1.12, margin: '0 0 1rem' }}>Protect What Matters Most.</h2>
               <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '1.05rem', lineHeight: 1.7, margin: '0 0 1.5rem' }}>
-                Supporting Pottsville Area football while giving Coal Region families a direct path to education-first insurance protection.
+                Giving Coal Region families a direct path to education-first insurance protection.
               </p>
               <p style={{ color: goldLight, fontWeight: 700, margin: '0 0 1.5rem' }}>{BRAND.phone} · {BRAND.tagline}</p>
               <div>
-                <Link href="/pahs" style={{ display: 'inline-block', background: gold, color: navy, padding: '13px 24px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }} className="btn-hover">Explore the PAHS Campaign</Link>
+                <Link href="/pahs#review" style={{ display: 'inline-block', background: gold, color: navy, padding: '13px 24px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }} className="btn-hover">Free Family Protection Review</Link>
               </div>
             </div>
           </div>
