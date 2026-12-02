@@ -125,6 +125,27 @@ export function SocialPublisherPanel() {
     }
   }
 
+  async function remove(id: string) {
+    setLoading(true)
+    setMessage(null)
+
+    try {
+      const res = await fetch(`/api/social/posts?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
+      const json = await res.json()
+
+      if (!res.ok) {
+        throw new Error(json.error ?? 'Unable to delete post.')
+      }
+
+      setMessage('Post removed from the queue.')
+      await load()
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Unable to delete post.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 px-6 py-8 text-white">
       <div className="mx-auto max-w-6xl space-y-8">
@@ -293,14 +314,24 @@ export function SocialPublisherPanel() {
                     <td className="py-4 text-slate-300">{post.scheduledAt ? new Date(post.scheduledAt).toLocaleString() : '-'}</td>
                     <td className="py-4">
                       {post.status !== 'published' && (
-                        <button
-                          type="button"
-                          onClick={() => publish(post.id)}
-                          disabled={loading}
-                          className="rounded-xl border border-amber-300 px-3 py-2 text-xs font-bold text-amber-200 disabled:opacity-50"
-                        >
-                          Publish
-                        </button>
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => publish(post.id)}
+                            disabled={loading}
+                            className="rounded-xl border border-amber-300 px-3 py-2 text-xs font-bold text-amber-200 disabled:opacity-50"
+                          >
+                            Publish
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => remove(post.id)}
+                            disabled={loading}
+                            className="rounded-xl border border-red-300 px-3 py-2 text-xs font-bold text-red-200 disabled:opacity-50"
+                          >
+                            Delete
+                          </button>
+                        </div>
                       )}
                     </td>
                   </tr>

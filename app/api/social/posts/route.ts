@@ -141,3 +141,25 @@ export async function POST(request: NextRequest) {
     )
   }
 }
+
+export async function DELETE(request: NextRequest) {
+  const auth = await requireAdminSession()
+  if (!auth.ok) return auth.response
+
+  try {
+    const id = request.nextUrl.searchParams.get('id')
+
+    if (!id) {
+      return NextResponse.json({ error: 'Post id is required.' }, { status: 400 })
+    }
+
+    await prisma.socialPost.delete({ where: { id } })
+
+    return NextResponse.json({ ok: true, id })
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Unable to delete social post.' },
+      { status: 400 },
+    )
+  }
+}
