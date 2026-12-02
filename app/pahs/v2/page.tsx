@@ -160,7 +160,7 @@ export default function PahsV2Page() {
               <div className="v2-sn">01</div>
               <div>
                 <div className="v2-st">Life Insurance</div>
-                <p className="v2-sv">Term and permanent coverage through Ethos Life, Foresters Financial, North American Company, and more. Affordable protection built for real budgets.</p>
+                <p className="v2-sv">Term and permanent coverage through top-rated carriers. Affordable protection built for real budgets.</p>
               </div>
             </div>
             <div className="v2-svc v2-fu">
@@ -181,7 +181,7 @@ export default function PahsV2Page() {
               <div className="v2-sn">04</div>
               <div>
                 <div className="v2-st">Fixed Index Annuities (FIA)</div>
-                <p className="v2-sv">Lifetime income options available through F&amp;G, American Equity, and Corebridge Financial, backed by each carrier&rsquo;s claims-paying ability. Ask about strategies designed to help your income last.</p>
+                <p className="v2-sv">Lifetime income options available through top-rated carriers, backed by each carrier&rsquo;s claims-paying ability. Ask about strategies designed to help your income last.</p>
               </div>
             </div>
           </div>

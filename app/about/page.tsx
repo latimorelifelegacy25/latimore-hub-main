@@ -104,7 +104,7 @@ export default function AboutPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }} className="creds-grid">
             {[
               { icon: <BadgeCheck size={32} color={navy} />, title: 'Licensed in Pennsylvania', body: 'PA DOI License #1268820 | NIPR #21638507 — Independent contractor and non-captive insurance professional.' },
-              { icon: <GraduationCap size={32} color={navy} />, title: 'MBA & Graduate Leadership Education', body: 'Master of Business Administration (2026) — American InterContinental University. Also holds an MS in Management & Leadership with Public Administration concentration from East Stroudsburg University.' },
+              { icon: <GraduationCap size={32} color={navy} />, title: 'MBA, MPA', body: 'Master of Business Administration; Master of Public Administration.' },
               { icon: <FileText size={32} color={navy} />, title: 'Political Science — Pre-Law', body: 'B.A. Political Science, Pre-Law Concentration — East Stroudsburg University. Background in Social Security paralegal work and home health aide services.' },
               { icon: '', title: 'Affiliated with Global Financial Impact', body: 'Independent contractor operating under GFI — providing access to multiple insurance carriers without the limitations of a captive agency model.' },
               { icon: '', title: 'Youth Sports Coach', body: 'Active coach in Schuylkill County. Community is everything. I serve the same families I root for on the sidelines.' },
