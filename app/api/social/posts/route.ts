@@ -1,1 +1,165 @@
-ZXhwb3J0IGNvbnN0IGR5bmFtaWMgPSAnZm9yY2UtZHluYW1pYycKaW1wb3J0IHsgTmV4dFJlcXVlc3QsIE5leHRSZXNwb25zZSB9IGZyb20gJ25leHQvc2VydmVyJwppbXBvcnQgeyBwcmlzbWEgfSBmcm9tICdAL2xpYi9wcmlzbWEnCmltcG9ydCB7IHB1Ymxpc2hTb2NpYWxQb3N0QnlJZCB9IGZyb20gJ0AvbGliL3NvY2lhbC9wdWJsaXNoZXInCmltcG9ydCB7IHJlcXVpcmVBZG1pblNlc3Npb24gfSBmcm9tICdAL2xpYi9haS9zaGFyZWQnCmltcG9ydCB0eXBlIHsgQ3JlYXRlU29jaWFsUG9zdElucHV0LCBTb2NpYWxQbGF0Zm9ybSB9IGZyb20gJ0AvbGliL3NvY2lhbC90eXBlcycKaW1wb3J0IHR5cGUgeyBTb2NpYWxQcm92aWRlciB9IGZyb20gJ0BwcmlzbWEvY2xpZW50JwoKY29uc3QgUExBVEZPUk1TOiBTb2NpYWxQbGF0Zm9ybVtdID0gWydmYWNlYm9vaycsICdpbnN0YWdyYW0nLCAnbGlua2VkaW4nLCAnZ2JwJ10KCi8vIFN1YnNldCB3aXRoIG5hdGl2ZSBPQXV0aCByb3dzIGluIFNvY2lhbENvbm5lY3Rpb24gKFByaXNtYSBTb2NpYWxQcm92aWRlciBlbnVtKS4KY29uc3QgTkFUSVZFX1BMQVRGT1JNUzogU29jaWFsUHJvdmlkZXJbXSA9IFsnZmFjZWJvb2snLCAnaW5zdGFncmFtJywgJ2xpbmtlZGluJ10KCmZ1bmN0aW9uIGlzUGxhdGZvcm0odmFsdWU6IHVua25vd24pOiB2YWx1ZSBpcyBTb2NpYWxQbGF0Zm9ybSB7CiAgcmV0dXJuIHR5cGVvZiB2YWx1ZSA9PT0gJ3N0cmluZycgJiYgUExBVEZPUk1TLmluY2x1ZGVzKHZhbHVlIGFzIFNvY2lhbFBsYXRmb3JtKQp9CgpmdW5jdGlvbiBjbGVhblN0cmluZyh2YWx1ZTogdW5rbm93bik6IHN0cmluZyB8IHVuZGVmaW5lZCB7CiAgaWYgKHR5cGVvZiB2YWx1ZSAhPT0gJ3N0cmluZycpIHJldHVybiB1bmRlZmluZWQKICBjb25zdCB0cmltbWVkID0gdmFsdWUudHJpbSgpCiAgcmV0dXJuIHRyaW1tZWQubGVuZ3RoID4gMCA/IHRyaW1tZWQgOiB1bmRlZmluZWQKfQoKZnVuY3Rpb24gcGFyc2VJbnB1dCh2YWx1ZTogdW5rbm93bik6IENyZWF0ZVNvY2lhbFBvc3RJbnB1dCB7CiAgaWYgKCF2YWx1ZSB8fCB0eXBlb2YgdmFsdWUgIT09ICdvYmplY3QnKSB7CiAgICB0aHJvdyBuZXcgRXJyb3IoJ0ludmFsaWQgcmVxdWVzdCBib2R5LicpCiAgfQoKICBjb25zdCBib2R5ID0gdmFsdWUgYXMgUmVjb3JkPHN0cmluZywgdW5rbm93bj4KICBjb25zdCBjYXB0aW9uID0gY2xlYW5TdHJpbmcoYm9keS5jYXB0aW9uKQoKICBpZiAoIWNhcHRpb24pIHsKICAgIHRocm93IG5ldyBFcnJvcignQ2FwdGlvbiBpcyByZXF1aXJlZC4nKQogIH0KCiAgY29uc3QgcGxhdGZvcm1zID0gQXJyYXkuaXNBcnJheShib2R5LnBsYXRmb3JtcykgPyBib2R5LnBsYXRmb3Jtcy5maWx0ZXIoaXNQbGF0Zm9ybSkgOiBbXQoKICBpZiAocGxhdGZvcm1zLmxlbmd0aCA9PT0gMCkgewogICAgdGhyb3cgbmV3IEVycm9yKCdBdCBsZWFzdCBvbmUgcGxhdGZvcm0gaXMgcmVxdWlyZWQ6IGZhY2Vib29rLCBpbnN0YWdyYW0sIGxpbmtlZGluLCBvciBnYnAuJykKICB9CgogIGNvbnN0IG1lZGlhVXJscyA9IEFycmF5LmlzQXJyYXkoYm9keS5tZWRpYVVybHMpCiAgICA/IGJvZHkubWVkaWFVcmxzLmZpbHRlcigodXJsKTogdXJsIGlzIHN0cmluZyA9PiB0eXBlb2YgdXJsID09PSAnc3RyaW5nJyAmJiB1cmwudHJpbSgpLmxlbmd0aCA+IDApCiAgICA6IFtdCgogIHJldHVybiB7CiAgICBjYXB0aW9uLAogICAgcGxhdGZvcm1zLAogICAgY2FtcGFpZ246IGNsZWFuU3RyaW5nKGJvZHkuY2FtcGFpZ24pLAogICAgbGlua1VybDogY2xlYW5TdHJpbmcoYm9keS5saW5rVXJsKSwKICAgIG1lZGlhVXJscywKICAgIHNjaGVkdWxlZEF0OiB0eXBlb2YgYm9keS5zY2hlZHVsZWRBdCA9PT0gJ3N0cmluZycgPyBib2R5LnNjaGVkdWxlZEF0IDogbnVsbCwKICAgIHB1Ymxpc2hOb3c6IGJvZHkucHVibGlzaE5vdyA9PT0gdHJ1ZSwKICB9Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBHRVQoKSB7CiAgY29uc3QgYXV0aCA9IGF3YWl0IHJlcXVpcmVBZG1pblNlc3Npb24oKQogIGlmICghYXV0aC5vaykgcmV0dXJuIGF1dGgucmVzcG9uc2UKCiAgY29uc3QgcG9zdHMgPSBhd2FpdCBwcmlzbWEuc29jaWFsUG9zdC5maW5kTWFueSh7CiAgICBvcmRlckJ5OiB7CiAgICAgIGNyZWF0ZWRBdDogJ2Rlc2MnLAogICAgfSwKICAgIHRha2U6IDUwLAogIH0pCgogIGNvbnN0IGNvbm5lY3Rpb25zID0gYXdhaXQgcHJpc21hLnNvY2lhbENvbm5lY3Rpb24uZmluZE1hbnkoewogICAgd2hlcmU6IHsKICAgICAgcHJvdmlkZXI6IHsKICAgICAgICBpbjogTkFUSVZFX1BMQVRGT1JNUywKICAgICAgfSwKICAgIH0sCiAgICBvcmRlckJ5OiB7CiAgICAgIHVwZGF0ZWRBdDogJ2Rlc2MnLAogICAgfSwKICAgIC8vIE5ldmVyIHJldHVybiBhY2Nlc3NUb2tlbi9yZWZyZXNoVG9rZW4gdG8gdGhlIGNsaWVudC4KICAgIHNlbGVjdDogewogICAgICBpZDogdHJ1ZSwKICAgICAgY3JlYXRlZEF0OiB0cnVlLAogICAgICB1cGRhdGVkQXQ6IHRydWUsCiAgICAgIHByb3ZpZGVyOiB0cnVlLAogICAgICBhY2NvdW50TmFtZTogdHJ1ZSwKICAgICAgZXh0ZXJuYWxJZDogdHJ1ZSwKICAgICAgdG9rZW5FeHBpcmVzQXQ6IHRydWUsCiAgICAgIG1ldGFkYXRhOiB0cnVlLAogICAgICBzdGF0dXM6IHRydWUsCiAgICB9LAogIH0pCgogIHJldHVybiBOZXh0UmVzcG9uc2UuanNvbih7IHBvc3RzLCBjb25uZWN0aW9ucyB9KQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gUE9TVChyZXF1ZXN0OiBOZXh0UmVxdWVzdCkgewogIGNvbnN0IGF1dGggPSBhd2FpdCByZXF1aXJlQWRtaW5TZXNzaW9uKCkKICBpZiAoIWF1dGgub2spIHJldHVybiBhdXRoLnJlc3BvbnNlCgogIHRyeSB7CiAgICBjb25zdCBpbnB1dCA9IHBhcnNlSW5wdXQoYXdhaXQgcmVxdWVzdC5qc29uKCkpCiAgICBjb25zdCBzY2hlZHVsZWRBdCA9IGlucHV0LnNjaGVkdWxlZEF0ID8gbmV3IERhdGUoaW5wdXQuc2NoZWR1bGVkQXQpIDogbnVsbAogICAgY29uc3Qgc3RhdHVzID0gaW5wdXQucHVibGlzaE5vdyA/ICdhcHByb3ZlZCcgOiBzY2hlZHVsZWRBdCA/ICdzY2hlZHVsZWQnIDogJ2RyYWZ0JwoKICAgIGNvbnN0IHBvc3RzID0gYXdhaXQgUHJvbWlzZS5hbGwoCiAgICAgIGlucHV0LnBsYXRmb3Jtcy5tYXAocGxhdGZvcm0gPT4KICAgICAgICBwcmlzbWEuc29jaWFsUG9zdC5jcmVhdGUoewogICAgICAgICAgZGF0YTogewogICAgICAgICAgICBwbGF0Zm9ybSwKICAgICAgICAgICAgY2FwdGlvbjogaW5wdXQuY2FwdGlvbiwKICAgICAgICAgICAgY2FtcGFpZ246IGlucHV0LmNhbXBhaWduLAogICAgICAgICAgICBtZWRpYVVybHM6IGlucHV0Lm1lZGlhVXJscywKICAgICAgICAgICAgc2NoZWR1bGVkQXQsCiAgICAgICAgICAgIHN0YXR1cywKICAgICAgICAgICAgbWV0YWRhdGE6IHsKICAgICAgICAgICAgICBsaW5rVXJsOiBpbnB1dC5saW5rVXJsLAogICAgICAgICAgICAgIGNyZWF0ZWRGcm9tOiAnc29jaWFsLXB1Ymxpc2hlci1hcGknLAogICAgICAgICAgICB9LAogICAgICAgICAgfSwKICAgICAgICB9KSwKICAgICAgKSwKICAgICkKCiAgICBpZiAoIWlucHV0LnB1Ymxpc2hOb3cpIHsKICAgICAgcmV0dXJuIE5leHRSZXNwb25zZS5qc29uKHsgcG9zdHMgfSkKICAgIH0KCiAgICBjb25zdCByZXN1bHRzID0gW10KICAgIGZvciAoY29uc3QgcG9zdCBvZiBwb3N0cykgewogICAgICB0cnkgewogICAgICAgIGNvbnN0IHJlc3VsdCA9IGF3YWl0IHB1Ymxpc2hTb2NpYWxQb3N0QnlJZChwb3N0LmlkKQogICAgICAgIHJlc3VsdHMucHVzaCh7IGlkOiBwb3N0LmlkLCBvazogdHJ1ZSwgcmVzdWx0IH0pCiAgICAgIH0gY2F0Y2ggKGVycm9yKSB7CiAgICAgICAgcmVzdWx0cy5wdXNoKHsgaWQ6IHBvc3QuaWQsIG9rOiBmYWxzZSwgZXJyb3I6IGVycm9yIGluc3RhbmNlb2YgRXJyb3IgPyBlcnJvci5tZXNzYWdlIDogU3RyaW5nKGVycm9yKSB9KQogICAgICB9CiAgICB9CgogICAgcmV0dXJuIE5leHRSZXNwb25zZS5qc29uKHsgcG9zdHMsIHJlc3VsdHMgfSkKICB9IGNhdGNoIChlcnJvcikgewogICAgcmV0dXJuIE5leHRSZXNwb25zZS5qc29uKAogICAgICB7IGVycm9yOiBlcnJvciBpbnN0YW5jZW9mIEVycm9yID8gZXJyb3IubWVzc2FnZSA6ICdVbmFibGUgdG8gY3JlYXRlIHNvY2lhbCBwb3N0LicgfSwKICAgICAgeyBzdGF0dXM6IDQwMCB9LAogICAgKQogIH0KfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIERFTEVURShyZXF1ZXN0OiBOZXh0UmVxdWVzdCkgewogIGNvbnN0IGF1dGggPSBhd2FpdCByZXF1aXJlQWRtaW5TZXNzaW9uKCkKICBpZiAoIWF1dGgub2spIHJldHVybiBhdXRoLnJlc3BvbnNlCgogIHRyeSB7CiAgICBjb25zdCBpZCA9IHJlcXVlc3QubmV4dFVybC5zZWFyY2hQYXJhbXMuZ2V0KCdpZCcpCgogICAgaWYgKCFpZCkgewogICAgICByZXR1cm4gTmV4dFJlc3BvbnNlLmpzb24oeyBlcnJvcjogJ1Bvc3QgaWQgaXMgcmVxdWlyZWQuJyB9LCB7IHN0YXR1czogNDAwIH0pCiAgICB9CgogICAgYXdhaXQgcHJpc21hLnNvY2lhbFBvc3QuZGVsZXRlKHsgd2hlcmU6IHsgaWQgfSB9KQoKICAgIHJldHVybiBOZXh0UmVzcG9uc2UuanNvbih7IG9rOiB0cnVlLCBpZCB9KQogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4gTmV4dFJlc3BvbnNlLmpzb24oCiAgICAgIHsgZXJyb3I6IGVycm9yIGluc3RhbmNlb2YgRXJyb3IgPyBlcnJvci5tZXNzYWdlIDogJ1VuYWJsZSB0byBkZWxldGUgc29jaWFsIHBvc3QuJyB9LAogICAgICB7IHN0YXR1czogNDAwIH0sCiAgICApCiAgfQp9Cg==
+export const dynamic = 'force-dynamic'
+import { NextRequest, NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
+import { publishSocialPostById } from '@/lib/social/publisher'
+import { requireAdminSession } from '@/lib/ai/shared'
+import type { CreateSocialPostInput, SocialPlatform } from '@/lib/social/types'
+import type { SocialProvider } from '@prisma/client'
+
+const PLATFORMS: SocialPlatform[] = ['facebook', 'instagram', 'linkedin', 'gbp']
+
+// Subset with native OAuth rows in SocialConnection (Prisma SocialProvider enum).
+const NATIVE_PLATFORMS: SocialProvider[] = ['facebook', 'instagram', 'linkedin']
+
+function isPlatform(value: unknown): value is SocialPlatform {
+  return typeof value === 'string' && PLATFORMS.includes(value as SocialPlatform)
+}
+
+function cleanString(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const trimmed = value.trim()
+  return trimmed.length > 0 ? trimmed : undefined
+}
+
+function parseInput(value: unknown): CreateSocialPostInput {
+  if (!value || typeof value !== 'object') {
+    throw new Error('Invalid request body.')
+  }
+
+  const body = value as Record<string, unknown>
+  const caption = cleanString(body.caption)
+
+  if (!caption) {
+    throw new Error('Caption is required.')
+  }
+
+  const platforms = Array.isArray(body.platforms) ? body.platforms.filter(isPlatform) : []
+
+  if (platforms.length === 0) {
+    throw new Error('At least one platform is required: facebook, instagram, linkedin, or gbp.')
+  }
+
+  const mediaUrls = Array.isArray(body.mediaUrls)
+    ? body.mediaUrls.filter((url): url is string => typeof url === 'string' && url.trim().length > 0)
+    : []
+
+  return {
+    caption,
+    platforms,
+    campaign: cleanString(body.campaign),
+    linkUrl: cleanString(body.linkUrl),
+    mediaUrls,
+    scheduledAt: typeof body.scheduledAt === 'string' ? body.scheduledAt : null,
+    publishNow: body.publishNow === true,
+  }
+}
+
+export async function GET() {
+  const auth = await requireAdminSession()
+  if (!auth.ok) return auth.response
+
+  const posts = await prisma.socialPost.findMany({
+    orderBy: {
+      createdAt: 'desc',
+    },
+    take: 50,
+  })
+
+  const connections = await prisma.socialConnection.findMany({
+    where: {
+      provider: {
+        in: NATIVE_PLATFORMS,
+      },
+    },
+    orderBy: {
+      updatedAt: 'desc',
+    },
+    // Never return accessToken/refreshToken to the client.
+    select: {
+      id: true,
+      createdAt: true,
+      updatedAt: true,
+      provider: true,
+      accountName: true,
+      externalId: true,
+      tokenExpiresAt: true,
+      metadata: true,
+      status: true,
+    },
+  })
+
+  return NextResponse.json({ posts, connections })
+}
+
+export async function POST(request: NextRequest) {
+  const auth = await requireAdminSession()
+  if (!auth.ok) return auth.response
+
+  try {
+    const input = parseInput(await request.json())
+    const scheduledAt = input.scheduledAt ? new Date(input.scheduledAt) : null
+    const status = input.publishNow ? 'approved' : scheduledAt ? 'scheduled' : 'draft'
+
+    const posts = await Promise.all(
+      input.platforms.map(platform =>
+        prisma.socialPost.create({
+          data: {
+            platform,
+            caption: input.caption,
+            campaign: input.campaign,
+            mediaUrls: input.mediaUrls,
+            scheduledAt,
+            status,
+            metadata: {
+              linkUrl: input.linkUrl,
+              createdFrom: 'social-publisher-api',
+            },
+          },
+        }),
+      ),
+    )
+
+    if (!input.publishNow) {
+      return NextResponse.json({ posts })
+    }
+
+    const results = []
+    for (const post of posts) {
+      try {
+        const result = await publishSocialPostById(post.id)
+        results.push({ id: post.id, ok: true, result })
+      } catch (error) {
+        results.push({ id: post.id, ok: false, error: error instanceof Error ? error.message : String(error) })
+      }
+    }
+
+    return NextResponse.json({ posts, results })
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Unable to create social post.' },
+      { status: 400 },
+    )
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  const auth = await requireAdminSession()
+  if (!auth.ok) return auth.response
+
+  try {
+    const id = request.nextUrl.searchParams.get('id')
+
+    if (!id) {
+      return NextResponse.json({ error: 'Post id is required.' }, { status: 400 })
+    }
+
+    await prisma.socialPost.delete({ where: { id } })
+
+    return NextResponse.json({ ok: true, id })
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Unable to delete social post.' },
+      { status: 400 },
+    )
+  }
+}
