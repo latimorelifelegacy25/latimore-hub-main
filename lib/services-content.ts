@@ -90,7 +90,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     problemHeading: 'Most Families Are *One Event Away* From Financial Crisis',
     problemParagraphs: [
       "Your income is your family's most valuable asset. If something happened to you tomorrow, how long could your household stay financially stable? For most families in Central Pennsylvania, the honest answer is: not long.",
-      'Whether you need affordable term coverage to protect your mortgage and income, or permanent life insurance that builds tax-advantaged cash value, Latimore Life & Legacy LLC helps you find the right solution — from top-rated carriers including North American, Foresters, Mutual of Omaha, and Transamerica.',
+      'Whether you need affordable term coverage to protect your mortgage and income, or permanent life insurance that builds tax-advantaged cash value, Latimore Life & Legacy LLC helps you find the right solution — from a carefully selected portfolio of top-rated carriers.',
       "We specialize in policies that may offer **Living Benefits**. If you're diagnosed with a qualifying critical, chronic, or terminal illness, an eligible rider may allow access to a portion of the death benefit early, subject to policy terms and carrier requirements.",
     ],
     pullQuote:
@@ -629,7 +629,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       { q: 'Is an IUL too good to be true?', a: "IUL has material tradeoffs. Index credits may be limited by caps, participation rates, spreads, and crediting methods; policy charges and lapse risk also matter. A 0% index-crediting floor does not mean the policy cannot lose cash value. Review both guaranteed and non-guaranteed illustration values before deciding." },
       { q: 'Who qualifies for an IUL?', a: "IULs require a medical and financial qualification process because of the life insurance component. Not everyone qualifies — but most healthy adults do. The earlier you apply, the better your rates. We'll help you determine if you qualify in your free review." },
       { q: 'How is an IUL different from a 401(k)?', a: "A 401(k) and an IUL serve different primary purposes. A 401(k) is a qualified retirement plan with contribution, distribution, tax, and RMD rules; an IUL is life insurance with underwriting, premium, cash-value, loan, charge, and lapse considerations. Compare them based on protection need, costs, taxes, liquidity, and guarantees." },
-      { q: 'What carriers do you use for IUL?', a: 'We work with top-rated carriers including North American and others — shopping the market to find the best IUL design for your specific goals, age, and health profile.' },
+      { q: 'What carriers do you use for IUL?', a: 'We work with top-rated carriers — shopping the market to find the best IUL design for your specific goals, age, and health profile.' },
     ],
     keywordTags: ['indexed universal life insurance Pennsylvania', 'IUL insurance Pottsville', "tax-advantaged retirement IUL PA", 'IUL college funding PA', 'indexed universal life Schuylkill County'],
     ctaHeading: "Review Whether IUL Fits Your Protection Strategy",
