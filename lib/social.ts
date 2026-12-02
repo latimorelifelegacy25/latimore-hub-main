@@ -15,6 +15,14 @@ type ProviderConnection = {
   status?: string | null
 }
 
+function getMetadataObject(value: unknown): Record<string, unknown> {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    return value as Record<string, unknown>
+  }
+
+  return {}
+}
+
 export async function getSocialConnection(provider: SocialProvider) {
   const socialConnectionModel = (prisma as any).socialConnection
   if (!socialConnectionModel) {
@@ -78,13 +86,19 @@ async function publishLinkedIn(asset: ContentAsset, connection: ProviderConnecti
     authorUrn = `urn:li:person:${profileData.id}`
   }
 
+  const assetMetadata = getMetadataObject(asset.metadata)
+  const linkUrl = typeof assetMetadata.linkUrl === 'string' ? assetMetadata.linkUrl : null
+  const trackedUrl = linkUrl ? await createSocialTrackingLink('linkedin', linkUrl) : null
+  const rawText = asset.bodyText ?? asset.title
+  const text = linkUrl && trackedUrl ? rawText.replaceAll(linkUrl, trackedUrl) : rawText
+
   const payload = {
     author: authorUrn,
     lifecycleState: 'PUBLISHED',
     specificContent: {
       'com.linkedin.ugc.ShareContent': {
         shareCommentary: {
-          text: asset.bodyText ?? asset.title,
+          text,
         },
         shareMediaCategory: 'NONE',
       },
@@ -126,7 +140,8 @@ async function publishFacebookPage(asset: ContentAsset, connection: ProviderConn
   const token = connection.accessToken as string
   const meta = connection.metadata as Record<string, unknown> | null
 
-  const linkUrl = (asset as any).linkUrl as string | undefined
+  const assetMetadata = getMetadataObject(asset.metadata)
+  const linkUrl = typeof assetMetadata.linkUrl === 'string' ? assetMetadata.linkUrl : undefined
   const trackedUrl = linkUrl ? await createSocialTrackingLink('facebook', linkUrl) : undefined
   const originalCaption = asset.bodyText ?? asset.title ?? ''
   const linkedCaption = linkUrl && trackedUrl ? originalCaption.replaceAll(linkUrl, trackedUrl) : originalCaption
@@ -242,13 +257,19 @@ async function publishInstagram(asset: ContentAsset, connection: ProviderConnect
 async function publishTwitter(asset: ContentAsset, connection: ProviderConnection) {
   const token = connection.accessToken
 
+  const assetMetadata = getMetadataObject(asset.metadata)
+  const linkUrl = typeof assetMetadata.linkUrl === 'string' ? assetMetadata.linkUrl : null
+  const trackedUrl = linkUrl ? await createSocialTrackingLink('twitter', linkUrl) : null
+  const rawText = asset.bodyText ?? asset.title
+  const text = linkUrl && trackedUrl ? rawText.replaceAll(linkUrl, trackedUrl) : rawText
+
   const response = await fetch('https://api.twitter.com/2/tweets', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ text: asset.bodyText ?? asset.title }),
+    body: JSON.stringify({ text }),
   })
 
   if (!response.ok) {
