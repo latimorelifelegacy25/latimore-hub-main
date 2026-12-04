@@ -367,7 +367,7 @@ export default function EducationHubPage() {
             {/* Right CTA box */}
             <div style={{ background: '#fff', borderRadius: 14, padding: 36 }}>
               <div style={{ textAlign: 'center', marginBottom: 28 }}>
-                <Image src="/logo.jpg" alt="Latimore Life & Legacy" width={100} height={100} style={{ borderRadius: 12, border: '1px solid #e5e7eb' }} />
+                <Image src="/latimore-logo-official.png" alt="Latimore Life & Legacy" width={100} height={100} style={{ borderRadius: 12, border: '1px solid #e5e7eb' }} />
               </div>
               <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '1.4rem', color: navy, marginBottom: 8 }}>Ready to see where you stand?</h3>
               <p style={{ color: muted, fontSize: '0.84rem', lineHeight: 1.5, marginBottom: 24 }}>
