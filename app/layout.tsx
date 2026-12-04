@@ -92,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   description:
                     "Independent, education-first insurance agency serving families, workers, retirees, and business owners across Pennsylvania's Coal Region.",
                   url: BASE_URL,
-                  logo: `${BASE_URL}/logo.jpg`,
+                  logo: `${BASE_URL}/latimore-logo-official.png`,
                   address: { '@type': 'PostalAddress', streetAddress: '1544 Route 61 Hwy S, Ste 6104', addressLocality: 'Pottsville', addressRegion: 'PA', postalCode: '17901', addressCountry: 'US' },
                   telephone: BRAND.phoneHref.replace('tel:', ''),
                   email: BRAND.email,
