@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google'
 import './repository.css'
 import RepositoryApp from './_components/Dashboard'
 
@@ -7,15 +6,16 @@ export const metadata = {
   title: 'Content Repository | Latimore OS',
 }
 
-const hanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-hanken' })
-const jbmono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jbmono' })
+// Keep the typography available on builds without remote font CSS.
+const fontStacks = {
+  '--font-newsreader': 'Newsreader, Georgia, serif',
+  '--font-hanken': '"Hanken Grotesk", system-ui, sans-serif',
+  '--font-jbmono': '"JetBrains Mono", ui-monospace, monospace',
+} as CSSProperties
 
 export default function RepositoryPage() {
   return (
-    <div
-      className={`${hanken.variable} ${jbmono.variable}`}
-      style={{ '--font-newsreader': 'Newsreader, Georgia, serif' } as CSSProperties}
-    >
+    <div style={fontStacks}>
       <RepositoryApp />
     </div>
   )
