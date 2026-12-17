@@ -19,12 +19,14 @@ export async function sendMail({
   subject,
   html,
   attachments,
+  headers,
 }: {
   to: string | string[]
   from: string
   subject: string
   html: string
   attachments?: { filename: string; content: Buffer | string }[]
+  headers?: Record<string, string>
 }): Promise<{ ok: boolean; id?: string; error?: string }> {
   if (!process.env.RESEND_API_KEY) {
     console.warn('RESEND_API_KEY not set — skipping email')
@@ -39,7 +41,7 @@ export async function sendMail({
 
   try {
     const resend = getResend(process.env.RESEND_API_KEY)
-    const r = await resend.emails.send({ to, from, subject, html, ...(attachments?.length ? { attachments } : {}) })
+    const r = await resend.emails.send({ to, from, subject, html, ...(attachments?.length ? { attachments } : {}), ...(headers ? { headers } : {}) })
     if (r.error || !r.data?.id) {
       return { ok: false, error: r.error?.message ?? 'Email provider did not return a message id' }
     }
