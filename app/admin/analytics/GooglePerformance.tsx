@@ -12,7 +12,7 @@ type Response = {
   checkedAt: string
   crm: { error: string | null; data: { inquiries: number; appointments: number } | null }
   range: { startDate: string; endDate: string }
-  ga4: { error: string | null; data: { currency: string; totals: Table; daily: Table; campaigns: Table; events: Table } | null }
+  ga4: { error: string | null; data: { currency: string; totals: Table; daily: Table; campaigns: Table; events: Table; funnel?: Table } | null }
   profile: { error: string | null; data: { metric: string; value: number | null; daily: { date: string; value: number }[] }[] | null }
   social: { error: string | null; data: {
     totalPosts: number; publishedPosts: number; totalImpressions: number; totalReach: number;
@@ -109,6 +109,18 @@ export default function GooglePerformance({ range, refresh }: { range: string; r
           label: labels[metric] ?? metric,
           value: format(ga.totals.rows[0]?.values[index], metric === 'totalRevenue' ? ga.currency : undefined),
         }))} />
+        {ga.funnel && <>
+          <h4 className="mb-2 mt-4 font-medium">Website actions</h4>
+          <p className="mb-3 text-sm text-gray-300">Browser events received by Google. A download click is not a lead, and a booking event is not a substitute for the CRM record.</p>
+          <Grid values={([
+            ['coverage_checklist_click', 'Checklist download clicks'],
+            ['generate_lead', 'Tracked lead submissions'],
+            ['consultation_booked', 'Bookings tracked by Google'],
+          ]).map(([event, label]) => ({
+            label,
+            value: format(ga.funnel?.rows.find(row => row.labels[0] === event)?.values[0]),
+          }))} />
+        </>}
         <TableDetails title="Daily website stats" table={ga.daily} currency={ga.currency} />
         <TableDetails title="Tracking links and campaign attribution" table={ga.campaigns} currency={ga.currency} />
         <TableDetails title="Tracked website events" table={ga.events} currency={ga.currency} />
