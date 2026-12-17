@@ -43,6 +43,10 @@ export default class BookingLogic extends ReactComponent{
         if(response.status===409 && data.error?.includes('no longer available')) { await this.loadAvailability(); this.setState({step:2}); }
         throw new Error(data.error || 'Your booking could not be saved. Please try again or call (570) 900-1977.');
       }
+      if (typeof data.appointmentId === 'string' && data.appointmentId && !s.preview) {
+        // Browser analytics is best-effort. Never send the CRM ID or booking details.
+        try { window.gtag?.('event', 'consultation_booked', { booking_method: 'native_scheduler' }); } catch {}
+      }
       if(this.active) this.setState({step:4,save:'ok',response:data,booked:{start:slotStart,format:s.format,interest:s.interest,appointmentId:data.appointmentId}});
     } catch(error) { if(this.active) this.setState({save:'err',error:error.message}); }
   }

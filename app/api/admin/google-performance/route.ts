@@ -85,6 +85,14 @@ async function website(range: ReturnType<typeof dateRange>) {
       ? [{ dimension: { dimensionName: 'date' } }]
       : [{ metric: { metricName: metrics[0] }, desc: true }] : [],
   })
+  const funnelEvents = ['coverage_checklist_click', 'consultation_booked', 'generate_lead']
+  const funnelReport = {
+    ...build(['eventName'], ['eventCount'], funnelEvents.length),
+    dimensionFilter: { andGroup: { expressions: [
+      common.dimensionFilter,
+      { filter: { fieldName: 'eventName', inListFilter: { values: funnelEvents, caseSensitive: true } } },
+    ] } },
+  }
   const result = await googleJson<{ reports?: Table[] }>(
     'https://analyticsdata.googleapis.com/v1beta/properties/' + property + ':batchRunReports',
     {
@@ -94,11 +102,12 @@ async function website(range: ReturnType<typeof dateRange>) {
         build(['date'], websiteMetrics, 90),
         build(['sessionSourceMedium', 'sessionCampaignName'], ['sessions'], 25),
         build(['eventName'], ['eventCount', 'keyEvents'], 25),
+        funnelReport,
       ] }),
     }, 'Google Analytics',
   )
-  const [totals, daily, campaigns, events] = result.reports ?? []
-  return { currency: totals?.metadata?.currencyCode ?? 'USD', totals: table(totals), daily: table(daily), campaigns: table(campaigns), events: table(events) }
+  const [totals, daily, campaigns, events, funnel] = result.reports ?? []
+  return { currency: totals?.metadata?.currencyCode ?? 'USD', totals: table(totals), daily: table(daily), campaigns: table(campaigns), events: table(events), funnel: table(funnel) }
 }
 
 async function profileLocation(token: string) {
