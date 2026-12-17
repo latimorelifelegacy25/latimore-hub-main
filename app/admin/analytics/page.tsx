@@ -18,6 +18,7 @@ import dynamic from 'next/dynamic'
 import PageHeader from '@/app/admin/_components/PageHeader'
 import AdminCard from '@/app/admin/_components/AdminCard'
 import EmptyState from '@/app/admin/_components/EmptyState'
+import GooglePerformance from './GooglePerformance'
 
 const TrendChart = dynamic(() => import('./TrendChart'), {
   ssr: false,
@@ -261,6 +262,7 @@ function SectionLoader() {
 
 export default function AnalyticsPage() {
   const [range, setRange] = useState<Range>('30d')
+  const [googleRefresh, setGoogleRefresh] = useState(0)
   const [overview, setOverview] = useState<OverviewData | null>(null)
   const [funnel, setFunnel] = useState<FunnelStage[] | null>(null)
   const [timeSeries, setTimeSeries] = useState<TimeSeriesPoint[] | null>(null)
@@ -351,7 +353,7 @@ export default function AnalyticsPage() {
         <PageHeader
           eyebrow="Analytics"
           title="Data Dashboard"
-          description="Aggregated KPIs, funnel metrics, lead attribution, and pipeline opportunities."
+          description="Website traffic, campaign attribution, Business Profile, and CRM performance."
         />
         <a
           href={exportUrl('overview')}
@@ -366,7 +368,9 @@ export default function AnalyticsPage() {
         </a>
       </div>
 
-      <FilterBar range={range} onRange={setRange} onRefresh={fetchAll} loading={anyLoading} />
+      <FilterBar range={range} onRange={setRange} onRefresh={() => { setGoogleRefresh(n => n + 1); void fetchAll() }} loading={anyLoading} />
+
+      <GooglePerformance range={range} refresh={googleRefresh} />
 
       {/* Data quality warnings */}
       {warnings.length > 0 && (

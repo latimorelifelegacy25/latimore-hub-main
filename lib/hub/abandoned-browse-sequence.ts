@@ -225,7 +225,7 @@ export async function enrollAbandonedBrowseSequence(input: {
       type: ENROLLED_EVENT_TYPE,
       contactId: input.contactId,
       leadSessionId: input.visitorId,
-      payload: payload as unknown as Record<string, unknown>,
+      payload,
     },
   })
   logger.info(
