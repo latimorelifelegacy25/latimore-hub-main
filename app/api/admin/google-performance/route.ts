@@ -101,15 +101,49 @@ async function website(range: ReturnType<typeof dateRange>) {
   return { currency: totals?.metadata?.currencyCode ?? 'USD', totals: table(totals), daily: table(daily), campaigns: table(campaigns), events: table(events) }
 }
 
+async function profileLocation(token: string) {
+  const configured = process.env.GBP_LOCATION_NAME?.trim()
+  if (configured) {
+    const id = configured.match(/^(?:accounts\/\d+\/)?locations\/(\d+)$/)?.[1]
+    if (id) return id
+    throw new SourceUnavailable('The configured Business Profile location is invalid.')
+  }
+  // Prefer the configured location; otherwise use an exact hostname and business-name
+  // match from the authenticated profile account. Do not guess if it is ambiguous.
+  const endpoint = 'https://mybusinessbusinessinformation.googleapis.com/v1/accounts/-/locations'
+  const matches = new Set<string>()
+  let pageToken: string | undefined
+  for (let page = 0; page < 3; page++) {
+    const query = new URLSearchParams({ readMask: 'name,title,websiteUri', pageSize: '100' })
+    if (pageToken) query.set('pageToken', pageToken)
+    const found = await googleJson<{
+      locations?: { name?: string; title?: string; websiteUri?: string }[];
+      nextPageToken?: string;
+    }>(endpoint + '?' + query.toString(), { headers: { Authorization: 'Bearer ' + token } }, 'Google Business Profile')
+    for (const location of found.locations ?? []) {
+      const id = location.name?.match(/^locations\/(\d+)$/)?.[1]
+      if (!id || !/^latimore life (?:&|and) legacy(?:\s*,?\s*llc)?$/i.test(location.title?.trim() ?? '')) continue
+      try {
+        if (location.websiteUri && hosts.includes(new URL(location.websiteUri).hostname)) matches.add(id)
+      } catch {
+        // A malformed business URL does not identify this location.
+      }
+    }
+    pageToken = found.nextPageToken
+    if (!pageToken) break
+  }
+  if (!pageToken && matches.size === 1) return [...matches][0]
+  throw new SourceUnavailable('The Hub could not identify one matching Business Profile location. Check the integration or configure the location explicitly.')
+}
+
 async function businessProfile(range: ReturnType<typeof dateRange>) {
-  const location = process.env.GBP_LOCATION_NAME?.trim().match(/^(?:accounts\/\d+\/)?locations\/(\d+)$/)?.[1]
-  if (!location) throw new SourceUnavailable('The Google Business Profile location is not configured in the Hub.')
   let token: string
   try {
     token = await getValidGoogleAccessToken()
   } catch {
     throw new SourceUnavailable('The Hub could not get a Google Business Profile access token. Check the Google connection.')
   }
+  const location = await profileLocation(token)
   const query = new URLSearchParams()
   for (const metric of profileMetrics) query.append('dailyMetrics', metric)
   for (const key of ['startDate', 'endDate'] as const) {
