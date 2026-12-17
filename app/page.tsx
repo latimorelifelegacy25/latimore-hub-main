@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { BRAND, COLORS } from '@/lib/brand'
 import { SiteHeader, SiteFooter, JOIN_NAV_LINKS } from '@/app/_components/site-shell'
 import EthosQuoteLink from '@/components/ethos/EthosQuoteLink'
+import CoverageChecklist from '@/app/_components/coverage-checklist'
 
 // Design tokens — sourced from lib/brand.ts (COLORS) which mirrors globals.css :root vars.
 const navy     = COLORS.navy       // #0E1A2B  --color-navy-800
@@ -76,6 +77,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <CoverageChecklist />
 
       {/* Mission Statement */}
       <section style={{ padding: '3rem 0', background: '#f9fafb' }}>
