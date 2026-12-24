@@ -78,6 +78,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Christmas Greeting */}
+      <section style={{ background: `linear-gradient(135deg, ${navy} 0%, #1a2942 100%)`, padding: '0 0 3.5rem' }}>
+        <div style={{ maxWidth: 560, margin: '0 auto', padding: '0 20px', textAlign: 'center' }}>
+          <Image src="/christmas-card-2026.jpg" alt="Merry Christmas from Latimore Life & Legacy LLC — wishing you and your family peace, joy, and cherished moments together." width={1440} height={1800} sizes="(max-width: 600px) 100vw, 560px" style={{ width: '100%', height: 'auto', borderRadius: 18, boxShadow: '0 14px 40px rgba(0,0,0,0.35)' }} />
+        </div>
+      </section>
+
       <CoverageChecklist />
 
       {/* Mission Statement */}
