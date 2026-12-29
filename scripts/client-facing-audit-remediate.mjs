@@ -38,6 +38,36 @@ const exactRules=[
  {id:'EDUCATIONAL_CREDENTIAL',search:"'MBA · MS'",replace:"'MBA · MPA'",explanation:'Corrects degree abbreviation to MBA/MPA.'},
  {id:'PUBLIC_PROMO_PLACEHOLDER',search:'placeholder="ID#2777749"',replace:'placeholder="Only if you received a code"',explanation:'Removes unexplained promotional code displayed to customers.'},
 ]
+
+// Only ignore the syntactic attribute name on known JSX hint/blur elements.
+// Keep scanning the whole line, including the attribute value and nearby text.
+function isJsxPlaceholderAttribute(source, index, path) {
+ if (!/\.(?:tsx|jsx)$/i.test(path) || source.slice(index,index+11)!=='placeholder') return false
+ if (!/\s/.test(source[index-1]||'') || !/^\s*=\s*["'{]/.test(source.slice(index+11))) return false
+ const start=source.lastIndexOf('<',index)
+ if(start<0)return false
+ const prefix=source.slice(start,index)
+ const tag=/^<(?:input|textarea|Image)(?=\s)/.exec(prefix)
+ if(!tag)return false
+ // Be conservative about markup-looking strings in JavaScript.
+ const before=source.slice(source.lastIndexOf('\n',start-1)+1,start).trimEnd()
+ if(/["'`]$/.test(before))return false
+ let quote='',depth=0,escaped=false
+ for(const ch of prefix.slice(tag[0].length)){
+  if(quote){
+   if(escaped){escaped=false;continue}
+   if(ch==='\\'){escaped=true;continue}
+   if(ch===quote)quote=''
+   continue
+  }
+  if(ch==='"'||ch==="'"||ch==='`'){quote=ch;continue}
+  if(ch==='{'){depth++;continue}
+  if(ch==='}'){if(depth===0)return false;depth--;continue}
+  if(ch==='>'&&depth===0)return false
+ }
+ return !quote&&depth===0
+}
+
 const patches=[],proposals=[],unmatched=[],changedPaths=[]
 for(const path of files){
  let txt=await readFile(join(root,path),'utf8')
@@ -58,6 +88,7 @@ for(const path of files){
  ]
  for(const [rx,rule,fix] of unsafe){
   let m;while((m=rx.exec(next))&&proposals.length<500){
+   if(rule==='PLACEHOLDER_REVIEW' && isJsxPlaceholderAttribute(next,m.index,path))continue
    const line=next.slice(0,m.index).split('\n').length
    if (/^\s*(?:\/\/|\/\*|\*|<!--|#)/.test((next.split('\n')[line-1]||'').trim()))continue
    proposals.push({path,line,rule,excerpt:next.slice(Math.max(0,m.index-75),m.index+130).replace(/\s+/g,' ').slice(0,220),correction:fix,status:'DRAFT_CORRECTION_PENDING_EVIDENCE_AND_APPROVAL'})
