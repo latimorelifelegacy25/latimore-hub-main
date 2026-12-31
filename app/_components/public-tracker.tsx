@@ -304,6 +304,8 @@ export default function PublicTracker() {
 
       const clickable = target.closest<HTMLElement>('a[href],button,[role="button"],[data-track-event],[data-track="true"]')
       if (!clickable) return
+      // A guided answer is not a quote request, form lead or booking.
+      if (clickable.closest('#legacy-guide') && !(clickable instanceof HTMLAnchorElement)) return
 
       const classified = classifyEvent(clickable)
       if (!classified) return
@@ -364,7 +366,7 @@ export default function PublicTracker() {
       if (!target || !/^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) return
       if ((target as HTMLInputElement).type === 'hidden') return
       const form = target.closest('form')
-      if (!form || startedForms.has(form)) return
+      if (!form || form.closest('#legacy-guide') || startedForms.has(form)) return
       startedForms.add(form)
 
       void sendEvent({
