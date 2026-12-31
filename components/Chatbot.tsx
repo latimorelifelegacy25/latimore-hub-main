@@ -1,223 +1,119 @@
 'use client'
 
-import { FormEvent, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { booking, guideTopic, site, steps } from './legacyGuide'
+import css from './LegacyGuide.module.css'
 
-type Message = {
-  role: 'user' | 'assistant'
-  content: string
-}
+type Turn = { topic: string; question: string }
 
-const STARTER_MESSAGES: Message[] = [
-  {
-    role: 'assistant',
-    content: 'Hi, I’m the Latimore Life & Legacy assistant. Ask me about life insurance, mortgage protection, final expense, annuities, or how to contact Jackson.',
-  },
-]
-
-const SUGGESTED_PROMPTS = [
-  'What services do you offer?',
-  'What is mortgage protection?',
-  'How do I get a quote?',
-]
-
-function getRetryDelayMs(retryAfterHeader: string | null) {
-  const retryAfterSec = Number(retryAfterHeader)
-  if (!Number.isFinite(retryAfterSec) || retryAfterSec <= 0) return 60_000
-  return retryAfterSec * 1000
-}
-
-function getSecondsRemaining(retryUntil: number | null) {
-  if (!retryUntil) return 0
-  return Math.max(0, Math.ceil((retryUntil - Date.now()) / 1000))
-}
-
-export default function Chatbot() {
+export default function LegacyGuide() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const latest = useRef<HTMLDivElement>(null)
+  const scroll = useRef<HTMLDivElement>(null)
+  const launcher = useRef<HTMLButtonElement>(null)
+  const [turns, setTurns] = useState<Turn[]>([])
+  const [draft, setDraft] = useState('')
   const [open, setOpen] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [input, setInput] = useState('')
-  const [messages, setMessages] = useState<Message[]>(STARTER_MESSAGES)
-  const [retryUntil, setRetryUntil] = useState<number | null>(null)
-  const [retrySecondsRemaining, setRetrySecondsRemaining] = useState(0)
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  const rateLimited = retrySecondsRemaining > 0
+  const step = steps[turns[turns.length - 1]?.topic ?? 'start']
 
   useEffect(() => {
-    if (!retryUntil) {
-      setRetrySecondsRemaining(0)
-      return
+    const panel = dialog.current
+    if (!panel || !open) return
+    if (!panel.open) panel.showModal()
+    const viewport = window.visualViewport
+    function size() {
+      if (panel && viewport) {
+        panel.style.setProperty('--visible-height', viewport.height + 'px')
+        panel.style.setProperty('--visible-top', viewport.offsetTop + 'px')
+      }
     }
-
-    setRetrySecondsRemaining(getSecondsRemaining(retryUntil))
-
-    const timer = window.setInterval(() => {
-      const nextSeconds = getSecondsRemaining(retryUntil)
-      setRetrySecondsRemaining(nextSeconds)
-
-      if (nextSeconds <= 0) {
-        setRetryUntil(null)
-      }
-    }, 1000)
-
-    return () => window.clearInterval(timer)
-  }, [retryUntil])
-
-  async function sendMessage(nextInput = input) {
-    if (rateLimited) return
-
-    const trimmed = nextInput.trim()
-    if (!trimmed || loading) return
-
-    const nextMessages: Message[] = ([
-      ...messages,
-      { role: 'user', content: trimmed },
-    ] as Message[]).slice(-12)
-
-    setMessages(nextMessages)
-    setInput('')
-    setLoading(true)
-
-    try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: nextMessages }),
-      })
-      const data = await res.json().catch(() => ({})) as { reply?: string }
-
-      if (res.status === 429) {
-        setRetryUntil(Date.now() + getRetryDelayMs(res.headers.get('retry-after')))
-        setMessages(prev => ([
-          ...prev,
-          {
-            role: 'assistant',
-            content: data.reply || 'You’re sending messages too quickly. Please wait a minute and try again.',
-          },
-        ] as Message[]).slice(-12))
-        return
-      }
-
-      if (!res.ok) {
-        throw new Error(`Chat request failed with status ${res.status}`)
-      }
-
-      setRetryUntil(null)
-      setMessages(prev => ([
-        ...prev,
-        {
-          role: 'assistant',
-          content: data.reply || 'I could not generate a response. Please try again or contact Jackson directly.',
-        },
-      ] as Message[]).slice(-12))
-    } catch {
-      setMessages(prev => ([
-        ...prev,
-        {
-          role: 'assistant',
-          content: 'Something went wrong. Please call 570-900-1977 or email jackson1989@latimorelegacy.com.',
-        },
-      ] as Message[]).slice(-12))
-    } finally {
-      setLoading(false)
-      inputRef.current?.focus()
+    size()
+    viewport?.addEventListener('resize', size)
+    viewport?.addEventListener('scroll', size)
+    return () => {
+      viewport?.removeEventListener('resize', size)
+      viewport?.removeEventListener('scroll', size)
     }
-  }
+  }, [open])
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    void sendMessage()
+  useEffect(() => {
+    if (!open || !scroll.current) return
+    const log = scroll.current
+    log.scrollTop = latest.current
+      ? log.scrollTop + latest.current.getBoundingClientRect().top - log.getBoundingClientRect().top - 12
+      : 0
+  }, [turns, open])
+
+  function choose(topic: string, question = steps[topic].label) {
+    setDraft('')
+    setTurns(previous => topic === 'start' ? [] : [...previous.slice(-7), { topic, question }])
+    scroll.current?.focus({ preventScroll: true })
   }
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(value => !value)}
-        className="fixed bottom-5 right-5 z-50 rounded-full bg-[#C9A24D] px-5 py-3 text-sm font-semibold text-[#0E1A2B] shadow-xl transition hover:brightness-110"
-        aria-expanded={open}
-        aria-controls="latimore-chatbot-panel"
-      >
-        {open ? 'Close' : 'Chat'}
+      <button type="button" className={css.launch} ref={launcher} aria-haspopup="dialog"
+        data-legacy-launch="" aria-expanded={open} aria-controls="legacy-guide" onClick={() => setOpen(true)}>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 11.5a9 9 0 0 1-9 9H3l1.8-4A9 9 0 1 1 21 11.5Z" />
+          <path d="M6 12h3l2-4 2 7 2-3h3" />
+        </svg>
+        Legacy AI
       </button>
-
-      {open ? (
-        <section
-          id="latimore-chatbot-panel"
-          className="fixed bottom-20 right-4 z-50 flex h-[520px] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0E1A2B] shadow-2xl"
-          aria-label="Latimore Life and Legacy chat assistant"
-        >
-          <div className="border-b border-white/10 bg-[#101D31] px-4 py-3 text-white">
-            <p className="text-sm font-semibold">Latimore Assistant</p>
-            <p className="text-xs text-white/70">Protecting Today. Securing Tomorrow.</p>
+      <dialog id="legacy-guide" ref={dialog} aria-labelledby="legacy-title" className={css.panel}
+        onClose={() => { setOpen(false); launcher.current?.focus({ preventScroll: true }) }}
+        onClick={event => { if (event.target === dialog.current) dialog.current?.close() }}>
+        <div className={css.inner}>
+          <div className={css.head}>
+            <div><strong id="legacy-title">Legacy AI</strong><span>Guided chat · Latimore Life &amp; Legacy</span></div>
+            <button type="button" aria-label="Close guided chat" onClick={() => dialog.current?.close()}>×</button>
           </div>
-
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#F8FAFC] p-4">
-            {messages.map((message, index) => (
-              <div
-                key={`${message.role}-${index}`}
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                  message.role === 'user'
-                    ? 'ml-auto bg-[#C9A24D] text-[#0E1A2B]'
-                    : 'border border-slate-200 bg-white text-slate-900'
-                }`}
-              >
-                {message.content}
-              </div>
-            ))}
-
-            {loading ? (
-              <div className="max-w-[85%] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500">
-                Thinking...
-              </div>
-            ) : null}
-          </div>
-
-          <div className="border-t border-slate-200 bg-white p-3">
-            {rateLimited ? (
-              <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-                You’ve hit the message limit. Try again in{' '}
-                <span className="font-semibold">
-                  {retrySecondsRemaining}s
-                </span>
-                .
-              </div>
-            ) : null}
-
-            <div className="mb-2 flex flex-wrap gap-2">
-              {SUGGESTED_PROMPTS.map(prompt => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => void sendMessage(prompt)}
-                  className="rounded-full border border-slate-200 px-3 py-1 text-xs text-slate-700 transition hover:border-[#C9A24D]"
-                  disabled={loading || rateLimited}
-                >
-                  {prompt}
-                </button>
-              ))}
+          <div ref={scroll} tabIndex={-1} className={css.log} aria-label="Conversation" role="region">
+            <div className={css.welcome}>{steps.start.answer}</div>
+            <div aria-live="polite" aria-relevant="additions text">
+              {turns.map(({ topic, question }, index) => {
+                const item = steps[topic]
+                return (
+                  <div key={index} ref={index === turns.length - 1 ? latest : undefined}>
+                    <div className={css.question}>{question}</div>
+                    <div className={css.answer}>{item.answer}
+                      {item.resource && <a href={site + item.resource[1]} target="_blank" rel="noopener noreferrer">{item.resource[0]} ↗</a>}
+                    </div>
+                  </div>
+                )
+              })}
             </div>
-
-            <form onSubmit={handleSubmit} className="flex gap-2">
-              <input
-                ref={inputRef}
-                value={input}
-                onChange={event => setInput(event.target.value)}
-                placeholder="Ask a question..."
-                disabled={rateLimited}
-                className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#C9A24D]"
-                maxLength={1200}
-              />
-              <button
-                type="submit"
-                disabled={loading || rateLimited || !input.trim()}
-                className="rounded-xl bg-[#0E1A2B] px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {rateLimited ? `Wait ${retrySecondsRemaining}s` : 'Send'}
+            <div className={css.choices}>
+              {step.next.map(key => <button type="button" key={key} onClick={() => choose(key)}>
+                {steps[key].label}<span aria-hidden="true">›</span>
+              </button>)}
+            </div>
+          </div>
+          <div className={css.foot}>
+            <div className={css.actions}>
+              {turns.length > 0 && <button type="button" onClick={() => choose('start')}>All topics</button>}
+              <a href={booking} target="_top" data-track-event="book_consultation_clicked" onClick={event => {
+                if (window.location.origin + window.location.pathname.replace(/\/$/, '') === booking) {
+                  event.preventDefault()
+                  dialog.current?.close()
+                }
+              }}>Book with Jackson <span aria-hidden="true">→</span></a>
+            </div>
+            <form onSubmit={event => {
+              event.preventDefault()
+              const question = draft.trim()
+              if (question) choose(guideTopic(question), question)
+            }}>
+              <input aria-label="Ask a question" placeholder="Or type a question…" autoComplete="off" maxLength={180}
+                value={draft} onChange={event => setDraft(event.target.value)} />
+              <button type="submit" disabled={!draft.trim()} aria-label="Send question">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 17V3M3 10l7-7 7 7" /></svg>
               </button>
             </form>
+            <small>Prepared answers only. Please leave out personal details.</small>
           </div>
-        </section>
-      ) : null}
+        </div>
+      </dialog>
     </>
   )
 }
